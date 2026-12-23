@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Little Anniversary Gift 🩵</title>
+<style>
+:root{--blue:#8fc9eb;--deep:#528db4;--pale:#eaf8ff;--pink:#a8d8f2;--ink:#547d99;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Trebuchet MS",Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 20% 15%,#fff 0 3%,transparent 24%),linear-gradient(145deg,#f2fbff,#d9f0ff 55%,#c6e6fa);overflow-x:hidden}
+button,input,textarea{font:inherit}
+button{cursor:pointer;border:0}
+#app{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px 14px;position:relative}
+.page{width:min(100%,460px);min-height: min(760px, calc(100vh - 32px));padding:30px 22px 26px;border:1px solid #fff9;border-radius:30px;background:#ffffffb8;box-shadow:0 18px 60px #76aeca30;backdrop-filter:blur(12px);text-align:center;position:relative;overflow:hidden;animation:pageIn .65s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+h1{font-size:clamp(26px,7vw,36px);line-height:1.25;margin:12px 0;color:#568fb5}
+h2{font-size:23px;margin:8px 0 14px;color:#568fb5}
+p{line-height:1.8}
+.small{font-size:13px;color:#82a9c2}
+.eyebrow{font-size:12px;letter-spacing:2px;color:#8ab7d2}
+.primary{background:linear-gradient(135deg,#8dc9eb,#6eadd5);color:white;padding:13px 24px;border-radius:30px;box-shadow:0 7px 16px #6ba9cf40;transition:.2s}
+.primary:active,.tile:active{transform:scale(.96)}
+.primary:hover{filter:brightness(1.04)}
+.back{background:#e5f4fd;color:#6397b8;padding:9px 15px;border-radius:22px;margin-bottom:15px}
+.float{position:fixed;z-index:0;pointer-events:none;animation:floatUp 8s linear forwards;opacity:.8}
+@keyframes floatUp{0%{transform:translateY(10vh) rotate(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+.cloud{position:fixed;font-size:54px;opacity:.55;z-index:0;animation:cloud 7s ease-in-out infinite alternate;pointer-events:none}
+.cloud.a{top:7%;left:4%}.cloud.b{bottom:7%;right:3%;animation-delay:2s}
+@keyframes cloud{to{transform:translate(22px,-10px)}}
+/* gift */
+.gift-wrap{height:260px;display:grid;place-items:center;position:relative}
+.gift{width:190px;height:150px;position:relative;animation:bob 2.4s ease-in-out infinite;filter:drop-shadow(0 14px 10px #659cbb35)}
+@keyframes bob{50%{transform:translateY(-12px) rotate(1deg)}}
+.gift-box{position:absolute;bottom:0;width:190px;height:118px;border-radius:10px;background:linear-gradient(90deg,#9bcfee,#c4e8fb 50%,#8fc6e8);box-shadow:inset -8px 0 15px #6ca8d322}
+.gift-box:before{content:"";position:absolute;left:77px;top:0;width:35px;height:100%;background:#f5fcffb8}
+.gift-lid{position:absolute;top:20px;left:-10px;width:210px;height:42px;border-radius:9px;background:linear-gradient(#d9f1ff,#a8d6f1);z-index:2;transition:transform .8s}
+.gift-lid:before{content:"";position:absolute;left:87px;top:0;width:36px;height:100%;background:#fff9}
+.ribbon{position:absolute;z-index:3;top:-12px;left:75px;font-size:55px;transform:rotate(-8deg)}
+.gift.open .gift-lid{transform:translateY(-80px) rotate(-12deg)}
+.gift.open .ribbon{transform:translateY(-85px) rotate(12deg);transition:.8s}
+.spark{position:absolute;font-size:24px;animation:twinkle 1.7s infinite alternate}
+.s1{left:15%;top:25%}.s2{right:13%;top:15%;animation-delay:.5s}.s3{right:18%;bottom:15%;animation-delay:.9s}
+@keyframes twinkle{to{transform:scale(1.35) rotate(20deg);opacity:.45}}
+/* password */
+.pin-panel{background:#79b6dc;color:white;border-radius:23px;padding:22px 15px;margin:24px 0 16px;box-shadow:0 12px 24px #76aaca33}
+.pin{display:flex;gap:8px;justify-content:center;margin:17px 0}
+.pin input{width:39px;height:47px;border:0;border-radius:10px;text-align:center;font-size:21px;color:#548db2;background:#f5fcff;outline:2px solid transparent}
+.pin input:focus{outline-color:#d7f0ff}
+.hint{font-size:11px;opacity:.9}
+#error{min-height:22px;color:#fff4f4;font-size:12px}
+/* menu */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:24px 0}
+.tile{min-height:145px;border-radius:22px;background:linear-gradient(145deg,#8fc7e9,#6faed5);color:white;padding:16px 10px;box-shadow:0 8px 16px #6ba5c52a;transition:.2s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.tile .emoji{font-size:40px;filter:drop-shadow(0 4px 3px #477fa533)}
+.tile b{font-size:14px}.tile span:last-child{font-size:11px;opacity:.9}
+/* content */
+.card{background:#f5fbff;border:1px solid #d8eefb;border-radius:20px;padding:19px;margin:15px 0}
+.big-number{font-size:54px;font-weight:700;color:#6ba9d0;line-height:1.2}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:17px}
+.stat{background:#dff2ff;border-radius:13px;padding:10px 2px;font-size:19px;color:#5795bd}
+.stat small{display:block;font-size:10px;color:#7da9c4}
+.photo{width:100%;max-height:270px;object-fit:cover;border-radius:16px;margin:10px 0;box-shadow:0 5px 16px #6097b51e}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gallery img{width:100%;height:150px;object-fit:cover;border-radius:15px}
+.letter-paper{background:#fffdf7;border:1px solid #e6e1d8;border-radius:12px;padding:23px 18px;text-align:left;box-shadow:0 8px 25px #6e9db31c;white-space:pre-wrap;line-height:1.9;color:#647f91}
+.flower{font-size:112px;display:block;animation:bob 2.5s infinite}
+.sunflowers{display:flex;justify-content:center;align-items:center;gap:0;margin:30px 0 24px;height:190px}
+.sunflowers span{font-size:clamp(65px,19vw,100px);display:inline-block;filter:drop-shadow(0 10px 8px #8a9c4930);animation:sunSway 2.4s ease-in-out infinite;transform-origin:bottom center}
+.sunflowers span:nth-child(2){font-size:clamp(85px,23vw,125px);animation-delay:.35s;z-index:1}
+.sunflowers span:nth-child(3){animation-delay:.7s}
+@keyframes sunSway{0%,100%{transform:rotate(-7deg) translateY(0)}50%{transform:rotate(7deg) translateY(-9px)}}
+.sunshine-line{font-size:clamp(19px,5vw,24px);font-weight:700;color:#568fb5;letter-spacing:.2px;margin:20px 0 28px}
+.music-card{margin:18px 0 4px;padding:14px;background:#e8f6ff;border:1px solid #cde8f8;border-radius:18px}
+.music-card iframe{width:100%;height:80px;border:0;border-radius:12px}
+.music-dock{position:fixed;z-index:50;right:12px;bottom:12px;width:min(210px,55vw);padding:8px;background:#ffffffed;border:1px solid #cde8f8;border-radius:16px;box-shadow:0 8px 25px #568fb533}.music-dock iframe{display:block;width:100%;height:80px;border:0;border-radius:10px}.music-dock small{display:block;text-align:center;color:#6d9fbe;font-size:10px;margin-bottom:4px}
+.music-caption{font-size:11px;color:#7da9c4;margin:4px 0 8px}
+textarea{width:100%;min-height:140px;border:1px solid #cce6f6;border-radius:14px;padding:13px;background:#fff;color:#547d99;resize:vertical}
+input[type=text],input[type=date]{width:100%;border:1px solid #cce6f6;border-radius:12px;padding:12px;background:#fff;color:#547d99;margin:6px 0 12px}
+.admin{margin-top:22px;border-top:1px dashed #b9d9eb;padding-top:16px;text-align:left}
+.admin label{font-size:12px;color:#6e9dbb}
+.filebtn{display:inline-block;background:#e2f3ff;padding:10px 14px;border-radius:12px;margin:5px 0;color:#568fb5;font-size:13px}
+.filebtn input{display:none}
+.note{font-size:11px;color:#8aaabe}
+@media(max-height:700px){.page{min-height:unset;padding-top:20px}.gift-wrap{height:210px}.gift{transform:scale(.85)}}
+</style>
+</head>
+<body>
+<div class="cloud a">☁️</div><div class="cloud b">☁️</div>
+<div id="app"></div>
+<script>
+/*
+  PERSONALIZE HERE:
+  Set the anniversary date, 6-digit passcode, and messages.
+  This single-file demo stores edits in this browser only.
+*/
+const CONFIG = {
+  anniversary: "2026-11-24", // one month anniversary
+  passcode: "241169",
+  greeting: "I Will luv u for my whole life.",
+  letter: "happy Menniversary 1 Month With Guy\n\n1เดือนแล้วนะะ เค้ารู้สึกว่ามันเร็วมากเลย เค้ายังคิดว่าเราพึ่งเจอกันอยู่เลย 555 ตั้งแต่เค้าเจอเธอครั้งแรกเค้าก็รู้เลยว่าเค้าอยากได้คนนี้เป็นแฟน และก็ได้อ้วนมาเป็นแฟนจริงๆ แล้วเค้าก็รู้สึกว่าเค้าคิดถูกแล้วที่วันนั้นเลือกที่จะทักเธอและเลือกที่จะขอเธอเป็นแฟน เค้าดีใจที่ได้เจอเธอมากเลย เพราะตอนนี้เค้ารักเธอมากขึ้นในทุกๆวัน ไม่มีวันไหนที่รักเธอน้อยเลย เค้าอาจจะเป็นแฟนที่งี่เง่าไปบ้าง ทำให้เธอต้องปรับอะไรเพื่อเค้ามากมาย แต่ก็ขอบคุณที่เธอยังไม่ทิ้งเค้าไปไหนแล้วเลือกที่จะจับมือกันแล้วแก้ปัญหานั้นไปด้วยกัน ขอบคุณที่คอยซับพอร์ตเค้าในทุกๆเรื่อง เธอทำให้โลกทั้งใบของเค้าสดใสขึ้นในทุกๆวันเลย ตั้งแต่เค้าเจอเธอเค้าพึ่งรู้ว่าความรักดีๆมันง่ายแค่นี้เอง แกทำให้เค้านอนหลับโดยที่ไม่ฝัน ข้าวอร่อยขึ้นทุกมื้อ เค้ารู้สึกถูกรักโดยที่เค้าไม่ต้องตั้งคำถามจากเธอเลย เวลาเค้าอยู่กับเธอเค้ารู้สึกว่าทุกปัญหาในชีวิตเค้ามันเล็กลงมาก ถึงบ้างครั้งมันจะเป็นปัญหาที่ใหญ่แต่เค้าไม่กลัวอะไรเลย เพราะเค้ารู้ว่าเค้าจะมีเธอเป็นที่นอนนุ่มๆของเค้า ตั้งแต่เค้าเจอเธอฝนในใจเค้าไม่เคยตกเลย เค้าขอบคุณที่เข้ามาทำให้ปีที่16ในชีวิตเค้ามีเรื่องที่พิเศษแล้วน่าจดจำมากมันเป็นเรื่องดีของผู้หญิงคนนึงเลย สุดท้ายนี้ เค้าอยากบอกเธอว่าต่อให้เธอมีอุปสรรคเข้ามาให้ชีวิต บางเรื่องถึงเขาจะช่วยเธอไม่ได้ แต่เค้าสัญญาว่าจะอยู่ข้างๆเธอเสมอ และก็ขอให้เธอไม่ป่วย ให้กินข้าวทุกจานให้อร่อย เค้าจะรอกอดเธอในทุกๆวันเองนะกาย น้องข้าวรักพี่กาย❤️",
+  story: "ทุกช่วงเวลาที่เราได้ใช้ด้วยกัน ล้วนเป็นความทรงจำที่มีความหมาย\n\nขอบคุณที่เป็นส่วนหนึ่งในเรื่องราวของกันและกัน"
+};
+let data={...CONFIG};
+let page="home",pin="",opened=false;
+const app=document.getElementById("app");
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function shell(content){app.innerHTML=`<main class="page">${content}</main>`}
+function go(p){page=p;render()}
+function render(){
+ if(page==="home") return home();
+ if(page==="lock") return lock();
+ if(page==="menu") return menu();
+ if(page==="flower") return flower();
+ if(page==="counter") return counter();
+ if(page==="letter") return letter();
+ if(page==="story") return story();
+ if(page==="edit") return edit();
+}
+function home(){shell(`
+ <div class="eyebrow">A LITTLE SURPRISE FOR YOU</div>
+ <h1>Happy Anniversary</h1><p class="small">มีของขวัญเล็ก ๆ รอเธออยู่นะ ♡</p>
+ <div class="gift-wrap"><span class="spark s1">✧</span><span class="spark s2">♡</span><span class="spark s3">✦</span>
+ <div class="gift" id="gift" onclick="openGift()" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openGift()"><div class="gift-box"></div><div class="gift-lid"></div><div class="ribbon">🎀</div></div></div>
+ <h2>ของขวัญมาส่งแล้ว !</h2><p class="small">กดเปิดของขวัญเพื่อเริ่มต้นความทรงจำของเรา</p>
+ <p class="small">แตะที่กล่องของขวัญเพื่อเปิดเลยนะ 🩵</p>
+ <p class="small">made with love · 🩵</p>`)}
+function openGift(){
+ const gift=document.getElementById("gift");
+ if(gift) gift.classList.add("open");
+ setTimeout(()=>go("lock"),650);
+}
+function lock(){shell(`
+ <div class="eyebrow">A SECRET JUST FOR YOU</div><h1>ใส่รหัสผ่าน ♡</h1>
+ <p class="small">รหัสคือวันครบรอบของเรานะ</p>
+ <div class="pin-panel"><div style="font-size:25px">🔐 🩵</div><div class="hint">กรอกรหัส 6 หลัก</div>
+ <div class="pin">${Array.from({length:6},(_,i)=>`<input inputmode="numeric" maxlength="1" id="d${i}" aria-label="digit ${i+1}" oninput="digit(this,${i})" onkeydown="pinKey(event,${i})">`).join("")}</div>
+ <div id="error"></div></div>
+ <button class="primary" onclick="checkPin()">ยืนยัน ♡</button>
+ <p class="small">Only for my favorite person</p>`);document.getElementById("d0").focus()}
+function digit(el,i){el.value=el.value.replace(/\D/g,"").slice(-1);if(el.value&&i<5)document.getElementById("d"+(i+1)).focus();pin=Array.from({length:6},(_,j)=>document.getElementById("d"+j).value).join("");if(pin.length===6)checkPin()}
+function pinKey(e,i){if(e.key==="Backspace"&&!e.target.value&&i>0)document.getElementById("d"+(i-1)).focus();if(e.key==="Enter")checkPin()}
+function checkPin(){let v=Array.from({length:6},(_,i)=>document.getElementById("d"+i)?.value||"").join("");if(v===data.passcode)go("menu");else{let e=document.getElementById("error");if(e)e.textContent="รหัสยังไม่ถูกต้อง ลองอีกครั้งนะ 🩵";}}
+function menu(){shell(`<button class="back" onclick="go('lock')">← กลับ</button><div class="eyebrow">OUR LITTLE WORLD</div><h1>เลือกเมนู ♡</h1><p class="small">มีอะไรน่ารัก ๆ รออยู่ข้างใน</p>
+ <div class="tiles">
+ <button class="tile" onclick="go('counter')"><span class="emoji">🍒</span><b>เวลาของเรา</b><span>ตั้งแต่วันที่เราคบกัน</span></button>
+ <button class="tile" onclick="go('letter')"><span class="emoji">💌</span><b>จดหมาย</b><span>ถึงเธอคนพิเศษ</span></button>
+ <button class="tile" onclick="go('story')"><span class="emoji">🎁</span><b>เรื่องราวของเรา</b><span>ความทรงจำที่อยากบอก</span></button>
+ <button class="tile" onclick="go('flower')"><span class="emoji">🌻</span><b>ดอกไม้ให้เธอ</b><span>ของขวัญชิ้นเล็ก ๆ</span></button>
+ </div><p class="small">เลือกเปิดดูได้เลยนะ 🩵</p>`)}
+function flower(){shell(`<button class="back" onclick="go('menu')">← เมนู</button><div class="eyebrow">A LITTLE SUNSHINE FOR YOU</div><h1>ดอกทานตะวันให้เธอ 🌻</h1><div class="sunflowers"><span>🌻</span><span>🌻</span><span>🌻</span></div><p class="sunshine-line">${escapeHTML(data.greeting)}</p><button class="primary" onclick="go('menu')">รับดอกไม้แล้ว 🩵</button>`)}
+function elapsedParts(){let start=new Date(data.anniversary+"T00:00:00");let diff=Math.max(0,Date.now()-start.getTime());let totalSeconds=Math.floor(diff/1000);let days=Math.floor(totalSeconds/86400);let hours=Math.floor((totalSeconds%86400)/3600);let minutes=Math.floor((totalSeconds%3600)/60);let seconds=totalSeconds%60;return {days,hours,minutes,seconds}}
+function counter(){shell(`<button class="back" onclick="go('menu')">← เมนู</button><div class="eyebrow">OUR TIME TOGETHER</div><h1>ตั้งแต่วันแรกที่คบกัน</h1><div class="card"><div class="big-number" id="liveDays">0</div><b>วันแล้วนะ 🩵</b><div style='font-size:75px;margin:15px'>🩵</div><div class="stat-grid"><div class="stat" id="liveHours">00<small>ชั่วโมง</small></div><div class="stat" id="liveMinutes">00<small>นาที</small></div><div class="stat" id="liveSeconds">00<small>วินาที</small></div><div class="stat">∞<small>ความรัก</small></div></div><p class="small" id="liveClock">กำลังนับเวลาของเรา…</p></div><p>ทุกวินาทีที่ผ่านไป เราก็มีเรื่องราวด้วยกันเพิ่มขึ้น 🩵</p><button class="primary" onclick="go('menu')">ย้อนกลับ</button>`);updateCounter();window.counterTimer=setInterval(updateCounter,1000)}
+function updateCounter(){let el=document.getElementById('liveDays');if(!el){clearInterval(window.counterTimer);return}let t=elapsedParts();el.textContent=t.days;document.getElementById('liveHours').innerHTML=String(t.hours).padStart(2,'0')+'<small>ชั่วโมง</small>';document.getElementById('liveMinutes').innerHTML=String(t.minutes).padStart(2,'0')+'<small>นาที</small>';document.getElementById('liveSeconds').innerHTML=String(t.seconds).padStart(2,'0')+'<small>วินาที</small>';document.getElementById('liveClock').textContent='อัปเดตแบบเรียลไทม์ ทุก 1 วินาที ♡'}
+function letter(){shell(`<button class="back" onclick="go('menu')">← เมนู</button><div class="eyebrow">A LETTER FOR YOU</div><h1>จดหมายถึงเธอ 💌</h1><div class="letter-paper">${escapeHTML(data.letter)}</div><div class="music-card"><div>🎵 เพลงของเรา</div><p class="music-caption">ตั้งค่าให้เพลงเริ่มเล่นอัตโนมัติเมื่อเปิดหน้านี้ (ขึ้นอยู่กับการอนุญาตของเบราว์เซอร์)</p><iframe src="https://www.youtube-nocookie.com/embed/FPtaqMqPAgg?playsinline=1&rel=0&autoplay=1" title="Our anniversary song" allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p class="small">with all my love ♡</p>`)}
+function story(){shell(`<button class="back" onclick="go('menu')">← เมนู</button><div class="eyebrow">A SONG FOR US</div><h1>เพลงของเรา 🎵</h1><div class="card" style="line-height:1.9"><p>เพลงนี้อยากมอบให้เธอนะ ♡</p><a class="primary" style="display:inline-block;text-decoration:none" href="https://youtu.be/FPtaqMqPAgg?si=MPZ99h2dueRE1xje" target="_blank" rel="noopener">🎧 กดฟังเพลงของเรา</a><p class="music-caption" style="overflow-wrap:anywhere">https://youtu.be/FPtaqMqPAgg?si=MPZ99h2dueRE1xje</p></div><button class="primary" onclick="go('flower')">รับของขวัญอีกชิ้น 🎀</button>`)}
+function edit(){shell(`<button class="back" onclick="go('home')">← กลับหน้าแรก</button><div class="eyebrow">OWNER EDITOR</div><h1>เขียนของขวัญของข้าว 🩵</h1><div class="admin">
+ <label>รหัสผ่าน 6 หลัก</label><input id="ePass" type="text" maxlength="6" value="${escapeHTML(data.passcode)}">
+ <label>วันครบรอบ</label><input id="eDate" type="date" value="${escapeHTML(data.anniversary)}">
+ <label>ข้อความหน้าดอกไม้</label><textarea id="eGreeting">${escapeHTML(data.greeting)}</textarea>
+ <label>ข้อความในจดหมาย</label><textarea id="eLetter">${escapeHTML(data.letter)}</textarea>
+ <label>เรื่องราวของเรา</label><textarea id="eStory">${escapeHTML(data.story)}</textarea>
+ <button class="primary" onclick="saveEdit()">บันทึกในเครื่องนี้ ♡</button>
+ <p class="note">หมายเหตุ: การบันทึกข้อความเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ไม่ได้ส่งขึ้นออนไลน์</p>
+ </div>`)}
+function saveEdit(){let p=document.getElementById("ePass").value.trim();if(!/^\d{6}$/.test(p)){alert("รหัสผ่านต้องมี 6 หลัก");return}data.passcode=p;data.anniversary=document.getElementById("eDate").value||data.anniversary;data.greeting=document.getElementById("eGreeting").value;data.letter=document.getElementById("eLetter").value;data.story=document.getElementById("eStory").value;try{localStorage.setItem("anniversaryGiftBlueMonth1",JSON.stringify(data));alert("บันทึกแล้วในเบราว์เซอร์เครื่องนี้ 🩵")}catch(e){alert("บันทึกไม่สำเร็จ กรุณาลองอีกครั้ง")}}
+function loadSaved(){try{let s=localStorage.getItem("anniversaryGiftBlueMonth1");if(s){let d=JSON.parse(s);data={...data,...d}}}catch(e){}}
+loadSaved();
+setInterval(()=>{let el=document.createElement("span");el.className="float";el.textContent=["🩵","♡","✦","☁️"][Math.floor(Math.random()*4)];el.style.left=Math.random()*100+"vw";el.style.bottom="-30px";el.style.fontSize=(13+Math.random()*18)+"px";document.body.appendChild(el);setTimeout(()=>el.remove(),8000)},900);
+render();
+// Owner editor shortcut: append #edit to the address in the browser.
+if(location.hash==="#edit")go("edit");
+</script>
+</body>
+</html>
